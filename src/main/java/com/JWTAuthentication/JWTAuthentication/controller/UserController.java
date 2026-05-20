@@ -25,6 +25,7 @@ public class UserController {
     @PostMapping("/add-userDetails")
     public ResponseEntity<?> addUser(@RequestBody UserRequest user) {
         User addeduser=userService.adduser(convertoModel(user));
+        System.out.println("User Name is :"+user.getUserName());
         return new ResponseEntity<>(addeduser, HttpStatus.CREATED);
     }
 
